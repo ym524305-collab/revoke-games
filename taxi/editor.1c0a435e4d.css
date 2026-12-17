@@ -1,0 +1,41 @@
+/* מסך הציור של טקסי סיטי */
+body.ed { overflow: auto; background: radial-gradient(ellipse at 50% 30%, #23211c, #0c0b0a 70%); user-select: none; }
+.ed #app { min-height: 100vh; display: flex; flex-direction: column; padding: 18px 26px 26px; gap: 14px; }
+.ed header { display: flex; align-items: center; gap: 18px; }
+.ed header h1 { margin: 0; font-size: 34px; font-weight: 900; color: var(--taxi); display: flex; align-items: center; gap: 12px; }
+.ed header .hint { color: var(--dim); font-size: 18px; margin-inline-start: auto; }
+.ed header a.btn { text-decoration: none; width: 52px; height: 52px; padding: 0; border-radius: 50%; }
+.ed main { flex: 1; display: flex; gap: 26px; min-height: 0; }
+.ed .board { flex: 1; min-height: calc(100vh - 120px); display: flex; align-items: center; justify-content: center; }
+.ed #cv { border-radius: 10px; box-shadow: 0 0 0 6px #111, 0 0 0 9px var(--taxi), 0 20px 60px rgba(0,0,0,.7); cursor: crosshair; touch-action: none; }
+.ed aside { width: 380px; display: flex; flex-direction: column; gap: 14px; }
+.ed section { background: var(--panel); border: 2px solid rgba(255,255,255,.07); border-radius: 18px; padding: 12px; }
+.ed .pal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ed .sw { font: inherit; color: var(--ink); background: #1b1b20; border: 2px solid transparent; border-radius: 12px; padding: 7px 8px; display: flex; align-items: center; gap: 9px; cursor: pointer; text-align: start; position: relative; }
+.ed .sw:hover { border-color: rgba(242,183,5,.5); }
+.ed .sw.on { border-color: var(--taxi2); box-shadow: 0 0 16px rgba(242,183,5,.35); background: #26241c; }
+.ed .sw i { width: 30px; height: 30px; border-radius: 8px; flex: none; box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
+.ed .sw span { display: flex; flex-direction: column; line-height: 1.15; }
+.ed .sw b { font-size: 17px; }
+.ed .sw small { font-size: 13px; color: var(--dim); }
+.ed .sw kbd { position: absolute; inset-inline-end: 6px; top: 4px; font: 700 11px Heebo; color: var(--dim); }
+.ed .tools { display: flex; gap: 8px; justify-content: space-between; }
+.ed .tools .btn { width: 58px; height: 52px; padding: 0; font-size: 26px; }
+.ed .tools .btn.on { border-color: var(--taxi2); color: var(--taxi2); box-shadow: 0 0 0 2px rgba(242,183,5,.35); }
+.ed .checks { display: flex; flex-direction: column; gap: 6px; }
+.ed .ck { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.ed .ck svg { font-size: 22px; flex: none; }
+.ed .ck.ok svg { color: var(--green); }
+.ed .ck.bad { color: #ffb3ac; }
+.ed .ck.bad svg { color: var(--red); }
+.ed .acts { display: flex; flex-direction: column; gap: 10px; }
+.ed .acts .btn.big { font-size: 26px; padding: 14px 18px; }
+.ed .acts .row { display: flex; gap: 8px; }
+.ed .acts .row .btn { flex: 1; font-size: 17px; padding: 9px 10px; }
+.ed label.btn { cursor: pointer; }
+.ed header .hint b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--taxi); color: #111; font-size: 16px; margin-inline-end: 4px; }
+.ed header .hint { color: var(--ink); font-size: 19px; }
+.ed header .hint.flash { animation: hintflash .9s ease 2; }
+@keyframes hintflash { 50% { color: var(--taxi2); text-shadow: 0 0 14px rgba(242,183,5,.8); } }
+.ed .sw.hit { animation: swhit .35s ease; }
+@keyframes swhit { 50% { transform: scale(1.06); border-color: #fff; } }

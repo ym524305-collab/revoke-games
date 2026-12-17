@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>משחקי הקופסה של REVOKE</title>
+<meta name="description" content="שלושה משחקי קופסה של REVOKE: טקסי סיטי, הכייס ומבוך המוחות. משחקים בדפדפן, מול המחשב או אונליין עם חבר.">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:title" content="משחקי הקופסה של REVOKE">
+<meta property="og:description" content="טקסי סיטי, הכייס ומבוך המוחות. משחקים בדפדפן, מול המחשב או אונליין עם חבר.">
+<meta property="og:image" content="img/revoke.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%230A0A0C%22/%3E%3Cpath d=%22M7 5h7a4 4 0 0 1 0 8h-1l4 6h-3l-4-6H9v6H7Z%22 fill=%22%23E3141B%22/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Heebo"; src: url("img/heebo-hebrew.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+:root { --ink: #0A0A0C; --red: #E3141B; --silver: #D6D9DD; --mute: #8d9299; --card: #141418; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--silver); font-family: "Heebo", "Segoe UI", Arial, sans-serif; font-size: 17px; }
+body { min-height: 100vh; background-color: #140d0f; background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(227,20,27,.18), transparent 70%), radial-gradient(ellipse 120% 90% at 50% 60%, rgba(60,14,18,.55), rgba(8,6,7,.95) 80%); background-attachment: fixed; }
+/* גרעיניות של בד לבד, מעל הרקע ומתחת לתוכן */
+body::after { content: ""; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); background-size: 220px 220px; opacity: .22; mix-blend-mode: screen; pointer-events: none; z-index: 0; }
+.hero { z-index: 1; }
+/* תפר של בד לבד סביב השולחן */
+body::before { content: ""; position: fixed; inset: 14px; border: 1.5px dashed rgba(214,217,221,.10); border-radius: 18px; pointer-events: none; z-index: 2; }
+.hero { position: relative; width: min(100%, 980px); aspect-ratio: 1672 / 760; max-height: 52vh; margin: 0 auto; overflow: hidden; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.hero { -webkit-mask-image: radial-gradient(ellipse 62% 75% at 50% 42%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 62% 75% at 50% 42%, #000 60%, transparent 100%); }
+.wrap { max-width: 1180px; margin: 6px auto 0; padding: 0 24px 64px; position: relative; z-index: 1; }
+h1 { margin: 0 0 8px; text-align: center; font-size: clamp(30px, 4.4vw, 50px); font-weight: 900; color: #fff; letter-spacing: .5px; }
+h1 span { color: var(--red); text-shadow: 0 0 22px rgba(227,20,27,.55); }
+.sub { margin: 0 0 40px; text-align: center; color: var(--mute); font-size: 19px; }
+.games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.game { --a: #E3141B; --t: #1d1d23; display: flex; flex-direction: column; background: linear-gradient(180deg, color-mix(in srgb, var(--t) 70%, #000), var(--t)); border: 1px solid color-mix(in srgb, var(--a) 35%, transparent); border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit;
+  box-shadow: 0 20px 50px rgba(0,0,0,.55); transition: transform .18s, box-shadow .18s, border-color .18s; }
+.game:hover, .game:focus-visible { transform: translateY(-6px); border-color: var(--a); box-shadow: 0 26px 60px rgba(0,0,0,.6), 0 0 34px color-mix(in srgb, var(--a) 40%, transparent); outline: none; }
+.game.taxi { --a: #f2b705; --t: #24211a; }
+.game.kayas { --a: #e0603a; --t: #2b211c; }
+.game.maze { --a: #f2c759; --t: #2a1c10; }
+.game .pic::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px; background: var(--a); }
+.game.taxi .pic::after { background: repeating-linear-gradient(90deg, #f2b705 0 14px, #111 14px 28px); }
+.pic { position: relative; aspect-ratio: 1; overflow: hidden; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.game:hover .pic img { transform: scale(1.05); }
+.play { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: var(--a);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--a) 30%, transparent), 0 10px 30px rgba(0,0,0,.5); opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; }
+.game:hover .play, .game:focus-visible .play { opacity: 1; transform: scale(1); }
+.play svg { width: 40px; height: 40px; fill: #111; margin-right: -5px; }
+.info { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 20px; }
+.name { font-size: 26px; font-weight: 900; color: var(--a); }
+.modes { display: flex; gap: 8px; }
+.mode { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(0,0,0,.35); border: 1px solid color-mix(in srgb, var(--a) 30%, transparent); }
+.mode svg { width: 22px; height: 22px; fill: none; stroke: color-mix(in srgb, var(--a) 70%, #fff); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.foot { margin-top: 46px; text-align: center; color: var(--mute); font-size: 15px; }
+.foot b { color: var(--silver); font-weight: 700; letter-spacing: 2px; }
+@media (max-width: 900px) { .games { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } .play { opacity: 1; transform: none; }  }
+</style>
+</head>
+<body>
+<header class="hero"><img src="img/revoke.webp" alt="REVOKE"></header>
+<main class="wrap">
+  <h1>משחקי <span>הקופסה</span></h1>
+  <p class="sub">בוחרים משחק ומשחקים בדפדפן</p>
+  <div class="games">
+    <a class="game taxi" href="taxi/" aria-label="טקסי סיטי">
+      <div class="pic"><img src="img/taxi.jpg" alt=""><div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div></div>
+      <div class="info"><div class="name">טקסי סיטי</div><div class="modes"><span class="mode" title="מול המחשב"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="mode" title="אונליין עם חבר"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div></div>
+    </a>
+    <a class="game kayas" href="kayas/" aria-label="הכייס">
+      <div class="pic"><img src="img/kayas.jpg" alt=""><div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div></div>
+      <div class="info"><div class="name">הכייס</div><div class="modes"><span class="mode" title="מול המחשב"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="mode" title="אונליין עם חבר"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div></div>
+    </a>
+    <a class="game maze" href="maze/" aria-label="מבוך המוחות">
+      <div class="pic"><img src="img/maze.jpg" alt=""><div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div></div>
+      <div class="info"><div class="name">מבוך המוחות</div><div class="modes"><span class="mode" title="מול המחשב"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="mode" title="אונליין עם חבר"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div></div>
+    </a>
+  </div>
+  <p class="foot"><b>REVOKE</b> · המשחקים סגורים בשבת</p>
+</main>
+</body>
+</html>
