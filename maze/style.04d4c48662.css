@@ -382,3 +382,37 @@ body.art-on .art { opacity: 1; }
 @keyframes rh-turn { 0%, 25% { transform: rotate(0); } 55%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
 @keyframes rh-in { from { opacity: 0; transform: scale(.7); } }
 @keyframes rh-out { to { opacity: 0; transform: scale(.85); } }
+
+/* ===== טלפון: מקלדת אותיות (יהודה, 20/12/2026: "אי אפשר לכתוב עם האותיות") ===== */
+.kbd { display: none; }
+body.compact .bottom { inset-inline: 6px; bottom: 6px; }
+body.compact .bottom:not(.multi) .panel.cstrip { flex-wrap: wrap; width: 100%; box-sizing: border-box; padding: 8px; gap: 8px; border-radius: 16px; }
+body.compact .cstrip > .pawn { display: none; }
+body.compact .cstrip .wordv { flex: 1 1 0; min-width: 0; max-width: none; font-size: 24px; padding: 4px 10px; }
+body.compact .ctrls { gap: 5px; }
+body.compact .ctrls button { width: 42px; height: 42px; border-radius: 12px; }
+body.compact .ctrls .c-ok { width: 50px; height: 50px; }
+body.compact .ctrls .c-clr { display: none; }
+body.compact .bottom:not(.multi) .kbd { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; width: 100%; direction: rtl; }
+body.compact .key { position: relative; height: 46px; border-radius: 9px; display: grid; place-items: center; color: #fbe9c6; font-size: 23px; font-weight: 900;
+  background: linear-gradient(170deg, #8a2a1c, #4b130c); border: 1px solid rgba(242,199,89,.45); box-shadow: 0 2px 0 #2a0905; touch-action: manipulation; }
+body.compact .key:active { transform: translateY(1px) scale(.96); }
+body.compact .key i { position: absolute; top: 1px; inset-inline-start: 4px; font-style: normal; font-size: 11px; font-weight: 800; color: var(--gold); }
+body.compact .key:disabled { opacity: .3; }
+/* טלפון לרוחב: האותיות בשתי שורות רחבות */
+@media (orientation: landscape) { body.compact .bottom:not(.multi) .kbd { grid-template-columns: repeat(14, 1fr); } body.compact .key { height: 38px; font-size: 20px; } }
+/* טלפון: התפריט נכנס כולו במסך, וכפתור ההתחלה של הסבב קטן יותר */
+@media (max-width: 560px) {
+  .menu { padding: 16px 14px 18px; }
+  .menu .modes { gap: 10px; width: 100%; }
+  .menu .mode { width: 100%; max-width: 320px; height: 84px; grid-auto-flow: column; gap: 14px; font-size: 18px; border-radius: 20px; }
+}
+@media (max-height: 500px) {
+  .menu .mode { width: 170px; height: 110px; }
+}
+body.compact .go.big { width: 72px; height: 72px; } body.compact .go.big svg { width: 34px; height: 34px; }
+body.compact .readybar, body.compact .movebar { padding: 8px 14px; gap: 12px; border-radius: 20px; }
+/* כרטיס הלידר בטלפון לרוחב: בלי גלילה הצידה */
+@media (max-height: 500px) { .fields { grid-template-columns: repeat(auto-fill, minmax(min(360px, 44vw), 1fr)); } .leader { overflow-x: hidden; } }
+/* מגע: לחיצה על קלף בשולחן לא הופכת לגלילה או להגדלה של הדף */
+#gl { touch-action: none; }
