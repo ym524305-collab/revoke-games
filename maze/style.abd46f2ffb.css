@@ -345,3 +345,40 @@ body.art-on .art { opacity: 1; }
 .unbox-skip { position: fixed; bottom: 26px; left: 26px; z-index: 60; display: flex; align-items: center; gap: 0; padding: 10px 16px; border-radius: 999px; background: rgba(10,7,4,.6); border: 1px solid rgba(242,199,89,.45); color: var(--gold); cursor: pointer; opacity: .75; transition: opacity .2s, transform .2s; }
 .unbox-skip:hover, .unbox-skip:focus-visible { opacity: 1; transform: scale(1.06); outline: none; }
 .unbox-skip svg { width: 20px; height: 20px; margin: 0 -3px; }
+
+/* טלפון (יהודה, 20/12/2026: "תתאים לטלפון וטאבלט") – שורות הבחירה נכנסות ברוחב המסך */
+@media (max-width: 560px) {
+  .opts { gap: 14px; width: 100%; padding: 0 10px; box-sizing: border-box; }
+  .opt { gap: 8px; }
+  .opt .lbl { width: 28px; height: 28px; flex: none; }
+  .opt button { min-width: 0; flex: 1 1 0; max-width: 130px; height: 84px; font-size: 16px; border-radius: 16px; }
+}
+
+/* טלפון: הפס העליון קטן יותר, כדי שיישאר מקום ללוח ולקלפים */
+@media (max-height: 500px), (max-width: 560px) {
+  .topbar { top: 6px; inset-inline: 6px; gap: 6px; }
+  .tools { gap: 4px; }
+  .tool { width: 34px; height: 34px; border-radius: 10px; }
+  .tool svg { width: 18px; height: 18px; }
+  .clock { font-size: 20px; padding: 3px 10px; gap: 5px; border-radius: 12px; }
+  .clock .rnd { width: 20px; height: 20px; font-size: 12px; }
+  .clock .hgi svg { width: 16px; height: 16px; }
+  .teams { gap: 4px; }
+  .team { padding: 4px 8px; font-size: 13px; gap: 5px; border-radius: 10px; }
+}
+/* טלפון לאורך: הכלים בשורה משלהם למעלה, השעון והקבוצות מתחתם */
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; }
+  .tools { order: -1; width: 100%; justify-content: flex-start; }
+  .teams { max-width: none; flex: 1; justify-content: flex-start; }
+}
+/* אייקון "סובב את הטלפון": רק בטלפון לאורך, באמצע למטה, מסתובב לאט ונעלם */
+.rotate-hint { display: none; }
+@media (max-width: 560px) and (orientation: portrait) {
+  .rotate-hint { display: grid; place-items: center; position: absolute; left: 50%; top: 58%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(12,8,4,.72); border: 2px solid var(--gold); color: var(--gold); pointer-events: none; animation: rh-out .6s ease-in 5.6s forwards; }
+  .rotate-hint svg { width: 56px; height: 56px; }
+  .rotate-hint .ph { transform-origin: 24px 20px; animation: rh-turn 2.2s ease-in-out infinite; }
+}
+@keyframes rh-turn { 0%, 25% { transform: rotate(0); } 55%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+@keyframes rh-in { from { opacity: 0; transform: scale(.7); } }
+@keyframes rh-out { to { opacity: 0; transform: scale(.85); } }
