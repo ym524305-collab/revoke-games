@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>משחקי הקופסה של REVOKE</title>
-<meta name="description" content="שלושה משחקי קופסה של REVOKE: טקסי סיטי, הכייס ומבוך המוחות. משחקים בדפדפן, מול המחשב או אונליין עם חבר.">
+<meta name="description" content="משחקי הקופסה של REVOKE. מבוך המוחות פתוח עכשיו – משחקים בדפדפן, מול המחשב או אונליין עם חבר. עוד משחקים בדרך.">
 <meta name="theme-color" content="#0A0A0C">
 <meta property="og:title" content="משחקי הקופסה של REVOKE">
-<meta property="og:description" content="טקסי סיטי, הכייס ומבוך המוחות. משחקים בדפדפן, מול המחשב או אונליין עם חבר.">
+<meta property="og:description" content="מבוך המוחות פתוח עכשיו. עוד משחקים בדרך.">
 <meta property="og:image" content="img/revoke.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%230A0A0C%22/%3E%3Cpath d=%22M7 5h7a4 4 0 0 1 0 8h-1l4 6h-3l-4-6H9v6H7Z%22 fill=%22%23E3141B%22/%3E%3C/svg%3E">
 <style>
@@ -28,52 +28,148 @@ body::before { content: ""; position: fixed; inset: 14px; border: 1.5px dashed r
 h1 { margin: 0 0 8px; text-align: center; font-size: clamp(30px, 4.4vw, 50px); font-weight: 900; color: #fff; letter-spacing: .5px; }
 h1 span { color: var(--red); text-shadow: 0 0 22px rgba(227,20,27,.55); }
 .sub { margin: 0 0 40px; text-align: center; color: var(--mute); font-size: 19px; }
-.games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-.game { --a: #E3141B; --t: #1d1d23; display: flex; flex-direction: column; background: linear-gradient(180deg, color-mix(in srgb, var(--t) 70%, #000), var(--t)); border: 1px solid color-mix(in srgb, var(--a) 35%, transparent); border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit;
-  box-shadow: 0 20px 50px rgba(0,0,0,.55); transition: transform .18s, box-shadow .18s, border-color .18s; }
-.game:hover, .game:focus-visible { transform: translateY(-6px); border-color: var(--a); box-shadow: 0 26px 60px rgba(0,0,0,.6), 0 0 34px color-mix(in srgb, var(--a) 40%, transparent); outline: none; }
-.game.taxi { --a: #f2b705; --t: #24211a; }
-.game.kayas { --a: #e0603a; --t: #2b211c; }
-.game.maze { --a: #f2c759; --t: #2a1c10; }
-.game .pic::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px; background: var(--a); }
-.game.taxi .pic::after { background: repeating-linear-gradient(90deg, #f2b705 0 14px, #111 14px 28px); }
-.pic { position: relative; aspect-ratio: 1; overflow: hidden; }
-.pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
-.game:hover .pic img { transform: scale(1.05); }
-.play { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: var(--a);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--a) 30%, transparent), 0 10px 30px rgba(0,0,0,.5); opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; }
-.game:hover .play, .game:focus-visible .play { opacity: 1; transform: scale(1); }
-.play svg { width: 40px; height: 40px; fill: #111; margin-right: -5px; }
-.info { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 20px; }
-.name { font-size: 26px; font-weight: 900; color: var(--a); }
+/* יהודה, 20/12/2026: רק מבוך המוחות פתוח. כל השאר נעולים ("בקרוב") – 2 משחקים קיימים, 5 שמות חדשים ו-15 מקומות בלי שם */
+.games { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+.game, .tile { --a: #E3141B; --t: #1d1d23; position: relative; border-radius: 18px; overflow: hidden; color: inherit; text-decoration: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--t) 70%, #000), var(--t)); border: 1px solid color-mix(in srgb, var(--a) 30%, transparent);
+  box-shadow: 0 16px 40px rgba(0,0,0,.5); animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 55ms + 150ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+/* המשחק הפתוח: כרטיס גדול (3 על 2) */
+.game { grid-column: span 3; grid-row: span 2; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.game.maze { --a: #f2c759; --t: #2a1c10; border-color: color-mix(in srgb, var(--a) 60%, transparent); }
+.game::before { content: ""; position: absolute; inset: -2px; border-radius: 20px; pointer-events: none; z-index: 2; box-shadow: 0 0 0 2px var(--a), 0 0 40px color-mix(in srgb, var(--a) 55%, transparent); animation: glow 2.6s ease-in-out infinite; animation-delay: 1.2s; opacity: 0; }
+@keyframes glow { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.game:hover, .game:focus-visible { transform: translateY(-6px); border-color: var(--a); outline: none; }
+.game .pic { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.game .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; transition: transform .5s; }
+.game:hover .pic img { transform: scale(1.04); }
+.game .pic::after { content: ""; position: absolute; inset: auto 0 0 0; height: 5px; background: var(--a); }
+.play { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--a);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--a) 30%, transparent), 0 10px 30px rgba(0,0,0,.5); transition: transform .2s; }
+.game:hover .play { transform: scale(1.08); }
+.play svg { width: 44px; height: 44px; fill: #111; margin-right: -5px; }
+.open { position: absolute; top: 14px; right: 14px; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px; background: #1f7a3a; color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.open svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.info { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 16px; }
+.name { font-size: 28px; font-weight: 900; color: var(--a); }
 .modes { display: flex; gap: 8px; }
 .mode { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(0,0,0,.35); border: 1px solid color-mix(in srgb, var(--a) 30%, transparent); }
 .mode svg { width: 22px; height: 22px; fill: none; stroke: color-mix(in srgb, var(--a) 70%, #fff); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* משבצת נעולה */
+.tile { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: not-allowed; user-select: none; }
+.tile.kayas { --a: #e0603a; --t: #2b211c; } .tile.taxi { --a: #f2b705; --t: #24211a; }
+.tile.demo { --a: #6fa8ff; --t: #161c28; } .tile.police { --a: #4fd8ff; --t: #14202a; } .tile.amb { --a: #ff5a5a; --t: #2a1416; }
+.tile.race { --a: #5fe08a; --t: #142219; } .tile.mess { --a: #ff9a3c; --t: #2a1d12; } .tile.killer { --a: #b98cff; --t: #1d1626; } .tile.soon { --a: #8d9299; --t: #17171b; }
+.tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) brightness(.38) blur(.5px); }
+.tile .ic { width: 46%; height: 46%; fill: none; stroke: var(--a); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .42; filter: grayscale(.35); }
+.tile .tn { position: absolute; inset: auto 0 0 0; padding: 22px 8px 10px; text-align: center; font-size: 18px; font-weight: 800; color: color-mix(in srgb, var(--a) 55%, #9a9a9a); background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.lock { position: absolute; top: 10px; left: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.6); border: 1px solid rgba(214,217,221,.22); z-index: 1; }
+.lock svg { width: 18px; height: 18px; fill: none; stroke: #D6D9DD; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tile:hover .lock { animation: shake .4s; }
+@keyframes shake { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+.tile.soon .lock { inset: 0; margin: auto; width: 50px; height: 50px; background: rgba(0,0,0,.35); border-style: dashed; }
+.tile.soon .lock svg { width: 22px; height: 22px; opacity: .55; }
+@media (max-width: 1000px) { .games { grid-template-columns: repeat(4, minmax(0, 1fr)); } .game { grid-column: span 4; grid-row: auto; } .game .pic { aspect-ratio: 16 / 10; flex: none; } }
+@media (max-width: 560px) { .games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .game { grid-column: span 3; } .tile .tn { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .game, .tile, .game::before { animation: none; } .game::before { opacity: .6; } }
+/* גלגל המשחקים בתלת-ממד (יהודה, 20/12/2026). כשהוא עולה, הגריד נשאר רק לקורא מסך */
+.stagewrap { display: none; position: relative; }
+.has3d .stagewrap { display: block; }
+.has3d .games { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.has3d .hero { display: none; }
+.has3d .wrap { margin-top: 0; }
+/* יהודה, 20/12/2026: בלי הכותרת למעלה, והרקע שחור כמו התמונה של הסמל */
+.has3d h1, .has3d .sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.has3d, .has3d body, body.has3d { background: #000; }
+body.has3d { background-image: radial-gradient(ellipse 70% 30% at 50% 88%, rgba(120,10,14,.28), transparent 75%); }
+body.has3d::before { display: none; }
+.has3d h1 { font-size: clamp(28px, 3.4vw, 42px); margin-bottom: 4px; }
+.has3d .sub { margin-bottom: 0; }
+#stage { position: relative; height: calc(100vh - 120px); min-height: 440px; margin: 0 calc(50% - 50vw); touch-action: pan-y; }
+#stage canvas { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
+.arrow { position: absolute; top: 46%; z-index: 3; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(10,8,10,.6); border: 1px solid rgba(227,20,27,.55); box-shadow: 0 0 22px rgba(227,20,27,.25); transition: transform .15s, background .15s; }
+.arrow:hover, .arrow:focus-visible { transform: scale(1.1); background: rgba(227,20,27,.35); outline: none; }
+.arrow svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#nextR { right: max(16px, calc(50vw - 600px)); } #nextL { left: max(16px, calc(50vw - 600px)); }
+body { overflow-x: hidden; }
+#cinfo { --a: #f2c759; display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 64px; margin-top: -6px; }
+#cinfo b { font-size: 34px; font-weight: 900; color: var(--a); text-shadow: 0 0 18px color-mix(in srgb, var(--a) 45%, transparent); }
+#cinfo.locked b { color: color-mix(in srgb, var(--a) 60%, #8d9299); text-shadow: none; }
+.cplay { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--a); box-shadow: 0 0 0 6px color-mix(in srgb, var(--a) 30%, transparent), 0 0 30px color-mix(in srgb, var(--a) 50%, transparent); transition: transform .15s; }
+.cplay:hover, .cplay:focus-visible { transform: scale(1.08); outline: none; }
+.cplay svg { width: 28px; height: 28px; fill: #111; margin-right: -4px; }
+.clock { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.45); border: 1px solid rgba(214,217,221,.25); }
+.clock svg { width: 22px; height: 22px; fill: none; stroke: #D6D9DD; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* פתיחת משחק: התקציר וכפתור "שחק" על המסך, והכול מאחור נשאר גלוי */
+#detail { --a: #f2c759; position: absolute; left: 0; right: 0; bottom: 6%; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 0 24px; text-align: center; opacity: 0; transform: translateY(18px); transition: opacity .45s, transform .45s; pointer-events: none; }
+#detail.show { opacity: 1; transform: none; pointer-events: auto; }
+.dsum { max-width: 620px; margin: 0; font-size: 20px; line-height: 1.65; color: #ecebee; padding: 22px 26px; border-radius: 22px; background: rgba(8,6,8,.5); border: 1px solid color-mix(in srgb, var(--a) 35%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: 0 1px 6px #000; }
+.fwide #detail { right: auto; left: max(4vw, calc(50vw - 640px)); width: min(40vw, 560px); bottom: auto; top: 50%; transform: translateY(calc(-50% + 18px)); align-items: flex-start; text-align: right; padding: 0; }
+.fwide #detail.show { transform: translateY(-50%); }
+.fwide .dsum { font-size: 22px; }
+.dplay { display: inline-flex; align-items: center; gap: 12px; padding: 14px 46px 14px 40px; border-radius: 999px; background: var(--a); color: #111; font-size: 26px; font-weight: 900; text-decoration: none; box-shadow: 0 0 0 6px color-mix(in srgb, var(--a) 30%, transparent), 0 0 40px color-mix(in srgb, var(--a) 55%, transparent); transition: transform .2s; }
+.dplay:hover, .dplay:focus-visible { transform: scale(1.06); outline: none; }
+.dplay svg { width: 26px; height: 26px; fill: #111; }
+.dplay.off { background: rgba(10,8,10,.7); color: #c9ccd1; border: 1px solid rgba(214,217,221,.3); box-shadow: none; cursor: default; }
+.dplay.off svg { fill: none; stroke: #c9ccd1; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#mus { position: absolute; top: 22px; right: max(16px, calc(50vw - 600px)); z-index: 4; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(10,8,10,.6); border: 1px solid rgba(227,20,27,.55); box-shadow: 0 0 22px rgba(227,20,27,.25); transition: transform .2s, background .2s; }
+#mus:hover, #mus:focus-visible { transform: scale(1.1); background: rgba(227,20,27,.35); outline: none; }
+#mus svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#mus.off { color: #8d9299; border-color: rgba(214,217,221,.25); box-shadow: none; }
+#dclose { position: absolute; top: 22px; left: max(16px, calc(50vw - 600px)); z-index: 4; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(10,8,10,.6); border: 1px solid rgba(227,20,27,.55); opacity: 0; pointer-events: none; transition: opacity .4s, transform .2s; }
+#dclose svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+#dclose:hover, #dclose:focus-visible { transform: scale(1.1); background: rgba(227,20,27,.35); outline: none; }
+.focus #dclose { opacity: 1; pointer-events: auto; }
+.focus .arrow, .focus #cinfo { opacity: 0; pointer-events: none; }
+.arrow, #cinfo { transition: opacity .35s; }
+@media (max-width: 700px) { #stage { height: 52vh; min-height: 300px; } .arrow { width: 46px; height: 46px; top: 40%; } #cinfo b { font-size: 26px; } }
 .foot { margin-top: 46px; text-align: center; color: var(--mute); font-size: 15px; }
 .foot b { color: var(--silver); font-weight: 700; letter-spacing: 2px; }
-@media (max-width: 900px) { .games { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } .play { opacity: 1; transform: none; }  }
 </style>
 </head>
 <body>
 <header class="hero"><img src="img/revoke.webp" alt="REVOKE"></header>
 <main class="wrap">
   <h1>משחקי <span>הקופסה</span></h1>
-  <p class="sub">בוחרים משחק ומשחקים בדפדפן</p>
+  <p class="sub">מבוך המוחות פתוח עכשיו. עוד משחקים בדרך</p>
+  <div class="stagewrap">
+    <div id="stage">
+      <button class="arrow" id="nextR" aria-label="המשחק הבא – ימינה"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="arrow" id="nextL" aria-label="המשחק הקודם – שמאלה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+    <div id="cinfo" aria-live="polite"></div>
+  </div>
   <div class="games">
-    <a class="game taxi" href="taxi/" aria-label="טקסי סיטי">
-      <div class="pic"><img src="img/taxi.jpg" alt=""><div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div></div>
-      <div class="info"><div class="name">טקסי סיטי</div><div class="modes"><span class="mode" title="מול המחשב"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="mode" title="אונליין עם חבר"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div></div>
-    </a>
-    <a class="game kayas" href="kayas/" aria-label="הכייס">
-      <div class="pic"><img src="img/kayas.jpg" alt=""><div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div></div>
-      <div class="info"><div class="name">הכייס</div><div class="modes"><span class="mode" title="מול המחשב"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="mode" title="אונליין עם חבר"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div></div>
-    </a>
-    <a class="game maze" href="maze/" aria-label="מבוך המוחות">
-      <div class="pic"><img src="img/maze.jpg" alt=""><div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div></div>
+    <a class="game maze" style="--i:0" href="maze/" aria-label="מבוך המוחות">
+      <div class="pic"><span class="open"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.8-1.3"/></svg>פתוח</span><img src="img/maze.jpg" alt=""><div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div></div>
       <div class="info"><div class="name">מבוך המוחות</div><div class="modes"><span class="mode" title="מול המחשב"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><span class="mode" title="אונליין עם חבר"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div></div>
     </a>
+    <div class="tile kayas" style="--i:1" role="img" aria-label="הכייס – נעול, בקרוב"><img src="img/kayas.jpg" alt=""><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">הכייס</span></div>
+    <div class="tile taxi" style="--i:2" role="img" aria-label="טקסי סיטי – נעול, בקרוב"><img src="img/taxi.jpg" alt=""><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">טקסי סיטי</span></div>
+    <div class="tile demo" style="--i:3" role="img" aria-label="דמוקרטיה – נעול, בקרוב"><svg class="ic" viewBox="0 0 24 24" style="color:var(--a)"><path d="M3.5 13h17v7.5h-17z"/><path d="M7 13V4.5h10V13"/><path d="M9.5 8.5l2 2 3.5-4"/><path d="M9 16.5h6"/></svg><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">דמוקרטיה</span></div>
+    <div class="tile police" style="--i:4" role="img" aria-label="פוליס – נעול, בקרוב"><svg class="ic" viewBox="0 0 24 24" style="color:var(--a)"><path d="M12 2.8l7.5 3v5.6c0 4.9-3.3 8.3-7.5 10-4.2-1.7-7.5-5.1-7.5-10V5.8z"/><path d="M12 8l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z"/></svg><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">פוליס</span></div>
+    <div class="tile amb" style="--i:5" role="img" aria-label="אמבולנס – נעול, בקרוב"><svg class="ic" viewBox="0 0 24 24" style="color:var(--a)"><path d="M2.5 17V7.5h11V17"/><path d="M13.5 10.5h4l3.5 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M8 9.8v4.4M5.8 12h4.4"/></svg><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">אמבולנס</span></div>
+    <div class="tile race" style="--i:6" role="img" aria-label="המרוץ – נעול, בקרוב"><svg class="ic" viewBox="0 0 24 24" style="color:var(--a)"><path d="M5 21.5V3"/><path d="M5 4h14v9H5"/><path d="M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z" fill="currentColor"/></svg><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">המרוץ</span></div>
+    <div class="tile mess" style="--i:7" role="img" aria-label="בלגן – נעול, בקרוב"><svg class="ic" viewBox="0 0 24 24" style="color:var(--a)"><rect x="2.5" y="9" width="9.5" height="9.5" rx="2" transform="rotate(-12 7 14)"/><rect x="12" y="4" width="9.5" height="9.5" rx="2" transform="rotate(16 17 9)"/><circle cx="7" cy="14" r=".9" fill="currentColor"/><circle cx="15.6" cy="7.4" r=".9" fill="currentColor"/><circle cx="18.2" cy="10.6" r=".9" fill="currentColor"/><path d="M4 21.5c3-1 5 1 8 0s5 1 8 0"/></svg><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">בלגן</span></div>
+    <div class="tile killer" style="--i:8" role="img" aria-label="הרוצח – נעול, בקרוב"><svg class="ic" viewBox="0 0 24 24" style="color:var(--a)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/><path d="M8.6 8.9a2 2 0 1 1 2.6 1.9c-.5.2-.7.6-.7 1.1v.4"/><circle cx="10.5" cy="14.3" r=".4" fill="currentColor"/></svg><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tn">הרוצח</span></div>
+    <div class="tile soon" style="--i:9" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:10" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:11" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:12" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:13" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:14" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:15" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:16" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:17" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:18" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:19" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:20" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:21" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:22" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+    <div class="tile soon" style="--i:23" role="img" aria-label="משחק חדש – נעול, בקרוב"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
   </div>
   <p class="foot"><b>REVOKE</b> · המשחקים סגורים בשבת</p>
 </main>
+<script src="carousel.js?v=mxvz11zq"></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
 - צליל הלוגו של REVOKE: אותו צליל קולנועי של Combat Chaos
 
 ## מוזיקה
-- תפריט: "Treasure Hunter" (CC0, OpenGameArt)
-- בזמן המשחק: "Happy Adventure" (CC0, OpenGameArt)
+- תפריט: אותה מנגינה כמו במשחק, m-maze.ogg (יהודה 20/12/2026). הקודמת: "Treasure Hunter" (CC0), m-menu.ogg, לא בשימוש
+- בזמן המשחק: "Mystical Enigmatic Background Music" – Cleyton Kauffman (CC0, OpenGameArt), נבחרה ע"י יהודה 20/12/2026. הקובץ m-maze.ogg. (הקודמת: "Happy Adventure", m-game.ogg, לא בשימוש)
 - ציפורים בגן (ברקע): "Ambient Bird Sounds" (isaiah658, CC0)
 
 ## קוד ופונטים

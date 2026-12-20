@@ -219,7 +219,7 @@ body.art-on .art { opacity: 1; }
 .sheet .close { position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.07); }
 .sheet .close svg { width: 22px; height: 22px; }
 .rules h2 { margin: 0 0 6px; color: var(--gold); display: flex; gap: 10px; align-items: center; } .rules h3 { margin: 18px 0 6px; color: var(--gold); display: flex; gap: 8px; align-items: center; }
-.rules .lead { font-size: 18px; } .rules ul.ev { list-style: none; padding: 0; display: grid; gap: 4px; } .rules ul.ev li { display: flex; gap: 8px; align-items: center; }
+.rules .lead { font-size: 18px; } .rules ul.ev { list-style: none; padding: 0; display: grid; gap: 4px; } .rules ul.ev li { display: flex; gap: 8px; align-items: center; } .rules ul.ev li b { white-space: nowrap; }
 .rules .ev .ic { color: #f08a24; }
 .modalish { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5,3,1,.45); z-index: 40; }
 .ab { display: grid; gap: 16px; justify-items: center; padding: 26px 34px; border-radius: 24px; background: linear-gradient(180deg, #2a1c0f, #170f07); border: 2px solid var(--tc, var(--gold)); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
@@ -299,3 +299,49 @@ body.art-on .art { opacity: 1; }
 .hcbig .hint .ic svg, .hcbig .hint svg { width: 20px; height: 20px; }
 .hcbig .use { margin-top: 4px; }
 .hcbig .close { position: absolute; top: 18px; left: 18px; }
+
+/* שולחן הקלפים (19/12/2026): הקלפים על השולחן בתלת ממד. למטה רק המילה והכפתורים */
+.panel.cstrip { align-items: center; gap: 12px; padding: 8px 14px; border-radius: 20px; }
+.panel.cstrip > .pawn { width: 18px; height: 18px; flex: none; }
+.cstrip .wordv { min-width: 190px; max-width: 420px; padding: 6px 16px; border-radius: 14px; background: rgba(0,0,0,.35); border: 1px solid rgba(242,199,89,.25); color: #f6e3b4; font-size: 28px; font-weight: 900; text-align: center; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cstrip .wordv .hint { opacity: .55; font-weight: 700; }
+.cstrip .wordv .hint b { color: var(--tc); filter: brightness(1.4); }
+.cstrip .ctrls { display: flex; flex-direction: row; gap: 8px; }
+.bottom.multi .panel.cstrip { flex-direction: row; flex: 0 1 auto; }
+.bottom.multi .cstrip .wordv { min-width: 110px; font-size: 22px; }
+/* 3–4 קבוצות על מחשב אחד: כל פס בשתי קומות (מילה למעלה, כפתורים למטה) כדי שכולם ייכנסו למסך */
+.bottom.multi[data-n="3"] .panel.cstrip, .bottom.multi[data-n="4"] .panel.cstrip { flex-direction: column; flex: 1 1 0; min-width: 0; gap: 6px; padding: 6px 8px; position: relative; }
+.bottom.multi[data-n="3"] .cstrip > .pawn, .bottom.multi[data-n="4"] .cstrip > .pawn { position: absolute; top: 8px; inset-inline-end: 8px; width: 12px; height: 12px; }
+.bottom.multi[data-n="3"] .cstrip .wordv, .bottom.multi[data-n="4"] .cstrip .wordv { min-width: 0; width: 100%; box-sizing: border-box; font-size: 20px; padding: 4px 10px; }
+.bottom.multi[data-n="4"] .cstrip .c-clr { display: none; }
+.bottom.multi[data-n="4"] .cstrip .ctrls button { width: 36px; height: 36px; } .bottom.multi[data-n="4"] .cstrip .ctrls .c-ok { width: 44px; height: 44px; }
+
+/* הקלפים ביד מונחים עכשיו על השולחן בתלת־ממד: הרשימה הצדדית נשארת רק לקורא מסך */
+.hand.sr3d { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* קלף הברק הגדול בסגנון החדש: אבן כהה סדוקה, מסגרת זהב, טקסט זהב (יהודה, 19/12/2026) */
+.evcard .face, .evcard.keep .face { background: var(--evbg) center / 100% 100% no-repeat, #1a1410; color: #f5d27a; border: 0;
+  box-shadow: 0 30px 70px rgba(0,0,0,.7), 0 0 0 3px var(--tc, #d8a23a), 0 0 46px color-mix(in srgb, var(--tc, #ffa030) 55%, transparent); }
+.evcard .face::before { display: none; }
+.evcard .face .ic, .evcard.keep .face .ic { color: #f5c95a; filter: drop-shadow(0 0 12px var(--tc, #ff9a1a)) drop-shadow(0 2px 0 #3a2008); }
+.evcard .en { color: #f5d27a; text-shadow: 0 2px 0 #1a0e04, 0 0 14px rgba(255,160,40,.5); }
+.evcard .et, .hcbig .hint { color: #e8dcc4; text-shadow: 0 1px 2px #000; }
+
+/* קלף "השלם את המילה" (יהודה, 20/12/2026) */
+.card.frag .qtext { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; font-size: 26px; font-weight: 900; color: #ffe08a; }
+.card.frag .qtext b, .card.frag .qtext .blank { width: 30px; height: 40px; display: grid; place-items: center; border-radius: 6px; background: #2a1a0c; border: 2px solid #f2c759; font-style: normal; }
+.card.frag .qtext .blank { background: rgba(0,0,0,.45); border-style: dashed; border-color: rgba(242,199,89,.55); }
+.card.frag .qtext .gap { width: 12px; }
+
+/* מסך סיום: כמה קלפים כל קבוצה חטפה ראשונה (יהודה, 20/12/2026) */
+.winner .srow .cards { font-size: 1.25em; font-weight: 900; color: #ffd96a; }
+.winner .srow.snatch { box-shadow: 0 0 0 2px var(--tc), 0 0 22px color-mix(in srgb, var(--tc) 60%, transparent); border-radius: 12px; }
+.winner .srow .snatchb { color: #ffd96a; filter: drop-shadow(0 0 8px #ff9a1a); animation: snb 1.2s ease-in-out infinite; }
+@keyframes snb { 50% { transform: scale(1.25); } }
+
+/* יהודה, 20/12/2026: השם כתוב על תמונת הפתיחה עצמה (כמו על הקופסה), אז הכותרת רק לקורא מסך */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* פתיחת הקופסה בתחילת המשחק: כפתור דילוג קטן בפינה */
+.unbox-skip { position: fixed; bottom: 26px; left: 26px; z-index: 60; display: flex; align-items: center; gap: 0; padding: 10px 16px; border-radius: 999px; background: rgba(10,7,4,.6); border: 1px solid rgba(242,199,89,.45); color: var(--gold); cursor: pointer; opacity: .75; transition: opacity .2s, transform .2s; }
+.unbox-skip:hover, .unbox-skip:focus-visible { opacity: 1; transform: scale(1.06); outline: none; }
+.unbox-skip svg { width: 20px; height: 20px; margin: 0 -3px; }
